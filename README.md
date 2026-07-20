@@ -95,6 +95,12 @@ cd esp32s3_matter_2salidas_gc9a01
 pio run -t upload
 ```
 
+Si tu modulo es de 4MB flash (error de particiones al arrancar), usa el entorno dedicado:
+
+```bash
+pio run -e esp32s3_pioarduino_4mb -t upload
+```
+
 Si necesitas forzar puerto:
 
 ```bash
@@ -137,3 +143,5 @@ pio device list
 ## Nota sobre validacion
 
 Se valido compilacion real en este contenedor con `pio run` usando el entorno `esp32s3_pioarduino` (Arduino-ESP32 3.3.9 con Matter). La carga por USB debe hacerse desde tu maquina local con el ESP32 conectado fisicamente.
+
+Tambien se valido `pio run -e esp32s3_pioarduino_4mb` con tabla de particiones para flash 4MB (`partitions_4mb_matter.csv`) para evitar el error de boot: `partition ... exceeds flash chip size`.
